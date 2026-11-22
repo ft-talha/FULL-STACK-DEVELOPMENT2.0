@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/requests/{{requestId}}/resolve"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "resolutionNote": "The computer power connection was checked and the issue has been fixed."
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{technicianToken}}"
+scripts:
+  - type: afterResponse
+    code: pm.test("Expected status 200", function () { pm.response.to.have.status(200); });
+    language: text/javascript
+order: 14000

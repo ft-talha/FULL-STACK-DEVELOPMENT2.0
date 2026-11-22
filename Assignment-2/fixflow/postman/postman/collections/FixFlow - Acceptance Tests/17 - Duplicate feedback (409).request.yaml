@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/requests/{{requestId}}/feedback"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "rating": 4,
+      "comment": "Trying to submit feedback again."
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{requesterToken}}"
+scripts:
+  - type: afterResponse
+    code: pm.test("Expected status 409", function () { pm.response.to.have.status(409); });
+    language: text/javascript
+order: 17000

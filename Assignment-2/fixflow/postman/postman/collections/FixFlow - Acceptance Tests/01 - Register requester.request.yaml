@@ -1,0 +1,28 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "fullName": "Postman Requester",
+      "email": "{{requesterEmail}}",
+      "password": "Postman123"
+    }
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (!pm.collectionVariables.get("requesterEmail")) {
+        pm.collectionVariables.set("requesterEmail", "postman" + Date.now() + "@fixflow.com");
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("Expected status 201", function () { pm.response.to.have.status(201); });
+      const body = pm.response.json();
+      const data = body.data || body;
+      pm.test("Requester registered", function () { pm.expect(data.accessToken).to.be.a("string"); });
+    language: text/javascript
+order: 1000

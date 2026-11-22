@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: 14f7e749-aee5-4c78-86d7-29676aef8a9d
+
+localResources:
+  collections:
+    - ../FixFlow API
+  environments:
+    - ../FixFlow Local Environment.environment.yaml
+
+cloudResources:
+  collections:
+    ../postman/collections/FixFlow - Acceptance Tests: 1c756b75-530a-4dcb-8db5-c9d1a343803e

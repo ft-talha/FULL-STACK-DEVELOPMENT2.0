@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/requests"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{requesterToken}}"
+scripts:
+  - type: afterResponse
+    code: pm.test("Expected status 403", function () { pm.response.to.have.status(403); });
+    language: text/javascript
+order: 8000

@@ -1,0 +1,9 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"email":"ahmed@example.com","password":"Ahmed123456"}'
+order: 2000

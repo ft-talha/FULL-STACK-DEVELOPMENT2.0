@@ -1,0 +1,9 @@
+$kind: collection
+description: Automated FixFlow API workflow and negative acceptance tests.
+variables:
+  baseUrl: http://localhost:3000/api
+  requesterEmail: ""
+  requesterToken: ""
+  dispatcherToken: ""
+  technicianToken: ""
+  requestId: ""
