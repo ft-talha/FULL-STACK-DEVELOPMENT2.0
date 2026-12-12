@@ -1,35 +1,32 @@
-import { Injectable } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
-import { Product } from './entities/product.entity';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateProductDto } from './dto/create-product.dto';
-import { UpdateProductDto } from './dto/update-product.dto';
 
 @Injectable()
 export class ProductsService {
-  constructor(
-    @InjectRepository(Product)
-    private productRepo: Repository<Product>,
-  ) {}
-
-  create(createProductDto: CreateProductDto) {
-    const product = this.productRepo.create(createProductDto);
-    return this.productRepo.save(product);
-  }
+  private products = [
+    { id: 1, name: 'Laptop', price: 1200 },
+    { id: 2, name: 'Headphones', price: 150 },
+  ];
 
   findAll() {
-    return this.productRepo.find();
+    return this.products;
   }
 
   findOne(id: number) {
-    return this.productRepo.findOneBy({ id });
+    const product = this.products.find((p) => p.id === id);
+    if (!product) throw new NotFoundException(`Product #${id} not found`);
+    return product;
   }
 
-  update(id: number, updateProductDto: UpdateProductDto) {
-    return this.productRepo.update(id, updateProductDto);
+  create(dto: CreateProductDto) {
+    const newProduct = { id: this.products.length + 1, ...dto };
+    this.products.push(newProduct);
+    return newProduct;
   }
 
   remove(id: number) {
-    return this.productRepo.delete(id);
+    const index = this.products.findIndex((p) => p.id === id);
+    if (index === -1) throw new NotFoundException(`Product #${id} not found`);
+    return this.products.splice(index, 1)[0];
   }
 }

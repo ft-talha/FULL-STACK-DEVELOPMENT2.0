@@ -1,10 +1,11 @@
+import { IsString, IsNumber, IsPositive, MinLength } from 'class-validator';
+
 export class CreateProductDto {
-  title?: string;
-  name?: string;
-  category?: string;
+  @IsString()
+  @MinLength(2)
+  name: string;
+
+  @IsNumber()
+  @IsPositive()
   price: number;
-  original_price?: number;
-  stock?: number;
-  image_url?: string;
-  description?: string;
 }

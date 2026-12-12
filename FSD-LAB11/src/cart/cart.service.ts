@@ -1,44 +1,26 @@
 import { Injectable } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
-import { Cart } from './entities/cart.entity';
+import { CreateCartDto } from './dto/create-cart.dto';
+import { UpdateCartDto } from './dto/update-cart.dto';
 
 @Injectable()
 export class CartService {
-  constructor(@InjectRepository(Cart) private cartRepo: Repository<Cart>) {}
-
-  async create(dto: any) {
-    const existing = await this.cartRepo.findOneBy({ productId: Number(dto.productId) });
-    if (existing) {
-      existing.quantity += Number(dto.quantity || 1);
-      return this.cartRepo.save(existing);
-    }
-    const item = this.cartRepo.create({ productId: Number(dto.productId), quantity: Number(dto.quantity || 1) });
-    return this.cartRepo.save(item);
+  create(createCartDto: CreateCartDto) {
+    return 'This action adds a new cart';
   }
 
   findAll() {
-    return this.cartRepo.find();
+    return `This action returns all cart`;
   }
 
   findOne(id: number) {
-    return this.cartRepo.findOneBy({ id });
+    return `This action returns a #${id} cart`;
   }
 
-  async update(productId: number, dto: any) {
-    const item = await this.cartRepo.findOneBy({ productId: Number(productId) });
-    if (item) {
-      item.quantity = Number(dto.quantity);
-      return this.cartRepo.save(item);
-    }
-    return null;
+  update(id: number, updateCartDto: UpdateCartDto) {
+    return `This action updates a #${id} cart`;
   }
 
-  remove(productId: number) {
-    return this.cartRepo.delete({ productId: Number(productId) });
-  }
-
-  clearAll() {
-    return this.cartRepo.clear();
+  remove(id: number) {
+    return `This action removes a #${id} cart`;
   }
 }
