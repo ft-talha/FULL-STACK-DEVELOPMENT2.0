@@ -4,6 +4,7 @@ import { hash, compare } from 'bcryptjs';
 import { UsersService } from '../users/users.service.js';
 import { RegisterDto } from './dto/register.dto.js';
 import { LoginDto } from './dto/login.dto.js';
+import type { User } from '../storage/storage.types.js';
 
 @Injectable()
 export class AuthService {
@@ -15,7 +16,7 @@ export class AuthService {
   async register(dto: RegisterDto) {
     const passwordHash = await hash(dto.password, 10);
 
-    const user = this.usersService.createUser(
+    const user = await this.usersService.createUser(
       dto.fullName,
       dto.email,
       passwordHash,
@@ -25,7 +26,7 @@ export class AuthService {
   }
 
   async login(dto: LoginDto) {
-    const user = this.usersService.findByEmail(dto.email);
+    const user = await this.usersService.findByEmail(dto.email);
 
     if (!user || !(await compare(dto.password, user.passwordHash))) {
       throw new UnauthorizedException('Invalid email or password');
@@ -34,7 +35,7 @@ export class AuthService {
     return this.createToken(user);
   }
 
-  private async createToken(user: any) {
+  private async createToken(user: User) {
     const payload = {
       sub: user.id,
       email: user.email,

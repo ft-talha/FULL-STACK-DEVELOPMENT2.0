@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/requests/999999/assign"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "technicianId": 2
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{dispatcherToken}}"
+scripts:
+  - type: afterResponse
+    code: pm.test("Expected status 404", function () { pm.response.to.have.status(404); });
+    language: text/javascript
+order: 12000

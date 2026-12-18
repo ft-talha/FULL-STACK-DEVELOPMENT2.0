@@ -1,0 +1,11 @@
+﻿$kind: http-request
+url: "{{baseUrl}}/requests/1/assign"
+method: POST
+headers:
+  Authorization: Bearer {{dispatcherToken}}
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"technicianId":2}'
+order: 2000
+

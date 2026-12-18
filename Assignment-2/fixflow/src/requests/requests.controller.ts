@@ -24,7 +24,7 @@ import { QueryRequestsDto } from './dto/query-requests.dto.js';
 @Controller('requests')
 @UseGuards(AuthGuard, RolesGuard)
 export class RequestsController {
-  constructor(private requestsService: RequestsService) {}
+  constructor(private requestsService: RequestsService) { }
 
   @Post()
   @Roles('REQUESTER')

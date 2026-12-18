@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/requests/1/feedback"
+method: POST
+headers:
+  Authorization: Bearer {{requesterToken}}
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"rating":5,"comment":"Good service and quick resolution."}'
+order: 6000

@@ -41,7 +41,7 @@ describe('RequestsService fake storage test', () => {
       .compile();
 
     const service = moduleRef.get(RequestsService);
-    const result = service.getAll({ page: 1, limit: 10 });
+    const result = await service.getAll({ page: 1, limit: 10 });
 
     expect(result.items).toHaveLength(1);
     expect(result.items[0].title).toBe('Fake storage request');

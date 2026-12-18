@@ -1,0 +1,7 @@
+﻿$kind: http-request
+url: "{{baseUrl}}/requests/1/start"
+method: POST
+headers:
+  Authorization: Bearer {{technicianToken}}
+order: 3000
+

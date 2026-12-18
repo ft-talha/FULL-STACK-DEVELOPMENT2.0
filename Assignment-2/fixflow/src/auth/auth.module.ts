@@ -15,7 +15,7 @@ import { RolesGuard } from './roles.guard.js';
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
         secret: config.get<string>('JWT_SECRET') || 'talha_fixflow_2026_my_secret_928374',
-        signOptions: { expiresIn: '1d' },
+        signOptions: { expiresIn: '1h' },
       }),
     }),
   ],

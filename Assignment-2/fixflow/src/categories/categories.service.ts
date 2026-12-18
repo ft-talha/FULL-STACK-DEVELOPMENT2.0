@@ -1,39 +1,66 @@
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
-import { FIXFLOW_STORE } from '../storage/storage.constants.js';
-import type { FixFlowStore } from '../storage/storage.interface.js';
+import { Pool } from 'pg';
+import { DATABASE_POOL } from '../database/database.provider.js';
+import type { Category } from '../storage/storage.types.js';
 import { CreateCategoryDto } from './dto/create-category.dto.js';
 import { UpdateCategoryDto } from './dto/update-category.dto.js';
+
+interface CategoryRow {
+  id: number;
+  name: string;
+  description: string;
+  active: boolean;
+}
 
 @Injectable()
 export class CategoriesService {
   constructor(
-    @Inject(FIXFLOW_STORE) private store: FixFlowStore,
+    @Inject(DATABASE_POOL) private pool: Pool,
   ) {}
 
-  getAll() {
-    return this.store.categories;
+  async getAll(): Promise<Category[]> {
+    const result = await this.pool.query<CategoryRow>(
+      'SELECT id, name, description, active FROM categories ORDER BY id',
+    );
+
+    return result.rows.map(row => this.mapCategory(row));
   }
 
-  create(dto: CreateCategoryDto) {
-    const category = {
-      id: this.store.nextCategoryId++,
-      name: dto.name,
-      description: dto.description,
-      active: true,
-    };
+  async create(dto: CreateCategoryDto): Promise<Category> {
+    const result = await this.pool.query<CategoryRow>(
+      `INSERT INTO categories (name, description, active)
+       VALUES ($1, $2, true)
+       RETURNING id, name, description, active`,
+      [dto.name, dto.description],
+    );
 
-    this.store.categories.push(category);
-    return category;
+    return this.mapCategory(result.rows[0]);
   }
 
-  update(id: number, dto: UpdateCategoryDto) {
-    const category = this.store.categories.find(item => item.id === id);
+  async update(id: number, dto: UpdateCategoryDto): Promise<Category> {
+    const result = await this.pool.query<CategoryRow>(
+      `UPDATE categories
+       SET name = COALESCE($1, name),
+           description = COALESCE($2, description),
+           active = COALESCE($3, active)
+       WHERE id = $4
+       RETURNING id, name, description, active`,
+      [dto.name ?? null, dto.description ?? null, dto.active ?? null, id],
+    );
 
-    if (!category) {
+    if (!result.rows.length) {
       throw new NotFoundException('Category not found');
     }
 
-    Object.assign(category, dto);
-    return category;
+    return this.mapCategory(result.rows[0]);
+  }
+
+  private mapCategory(row: CategoryRow): Category {
+    return {
+      id: row.id,
+      name: row.name,
+      description: row.description,
+      active: row.active,
+    };
   }
 }

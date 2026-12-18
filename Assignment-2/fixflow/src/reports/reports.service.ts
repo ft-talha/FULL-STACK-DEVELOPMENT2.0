@@ -1,52 +1,71 @@
-import { Injectable, Inject } from '@nestjs/common';
-import { FIXFLOW_STORE } from '../storage/storage.constants.js';
-import type { FixFlowStore } from '../storage/storage.interface.js';
+﻿import { Injectable, Inject } from '@nestjs/common';
+import { Pool } from 'pg';
+import { DATABASE_POOL } from '../database/database.provider.js';
 
 @Injectable()
 export class ReportsService {
-  constructor(@Inject(FIXFLOW_STORE) private store: FixFlowStore) {}
+  constructor(@Inject(DATABASE_POOL) private pool: Pool) {}
 
-  getDashboard(role: string, userId: number) {
-    let requests = this.store.requests;
+  async getDashboard(role: string, userId: number) {
+    const conditions: string[] = [];
+    const values: any[] = [];
 
     if (role === 'REQUESTER') {
-      requests = requests.filter(item => item.requesterId === userId);
+      values.push(userId);
+      conditions.push(`requester_id = $${values.length}`);
+    } else if (role === 'TECHNICIAN') {
+      values.push(userId);
+      conditions.push(`assigned_technician_id = $${values.length}`);
     }
 
-    if (role === 'TECHNICIAN') {
-      requests = requests.filter(item => item.assignedTechnicianId === userId);
-    }
+    const whereClause = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
 
-    const statuses = ['OPEN', 'ASSIGNED', 'IN_PROGRESS', 'RESOLVED', 'CLOSED', 'CANCELLED'];
-
-    const statusCounts = Object.fromEntries(
-      statuses.map(status => [
-        status,
-        requests.filter(item => item.status === status).length,
-      ]),
+    const countsRes = await this.pool.query<{ status: string; count: string }>(
+      `SELECT status, COUNT(*)::text AS count
+       FROM service_requests
+       ${whereClause}
+       GROUP BY status`,
+      values,
     );
 
-    const technicianRatings = this.store.users
-      .filter(user => user.role === 'TECHNICIAN')
-      .map(technician => {
-        const reviews = this.store.feedback.filter(
-          item => item.technicianId === technician.id,
-        );
+    const statuses = ['OPEN', 'ASSIGNED', 'IN_PROGRESS', 'RESOLVED', 'CLOSED', 'CANCELLED'];
+    const statusCounts: Record<string, number> = Object.fromEntries(
+      statuses.map(s => [s, 0]),
+    );
 
-        const average = reviews.length
-          ? reviews.reduce((sum, item) => sum + item.rating, 0) / reviews.length
-          : 0;
+    let totalRequests = 0;
+    for (const row of countsRes.rows) {
+      const count = Number(row.count);
+      statusCounts[row.status] = count;
+      totalRequests += count;
+    }
 
-        return {
-          technicianId: technician.id,
-          fullName: technician.fullName,
-          averageRating: Number(average.toFixed(2)),
-          totalReviews: reviews.length,
-        };
-      });
+    const ratingsRes = await this.pool.query<{
+      technician_id: number;
+      full_name: string;
+      average_rating: string | null;
+      total_reviews: string;
+    }>(
+      `SELECT u.id AS technician_id,
+              u.full_name,
+              ROUND(AVG(f.rating)::numeric, 2)::text AS average_rating,
+              COUNT(f.id)::text AS total_reviews
+       FROM users u
+       LEFT JOIN feedback f ON f.technician_id = u.id
+       WHERE u.role = 'TECHNICIAN'
+       GROUP BY u.id, u.full_name
+       ORDER BY u.id`,
+    );
+
+    const technicianRatings = ratingsRes.rows.map(row => ({
+      technicianId: row.technician_id,
+      fullName: row.full_name,
+      averageRating: row.average_rating ? Number(row.average_rating) : 0,
+      totalReviews: Number(row.total_reviews),
+    }));
 
     return {
-      totalRequests: requests.length,
+      totalRequests,
       statusCounts,
       technicianRatings,
     };

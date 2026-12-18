@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/requests/{{requestId}}/close"
+method: PATCH
+auth:
+  type: bearer
+  credentials:
+    token: "{{requesterToken}}"
+scripts:
+  - type: afterResponse
+    code: pm.test("Expected status 200", function () { pm.response.to.have.status(200); });
+    language: text/javascript
+order: 15000

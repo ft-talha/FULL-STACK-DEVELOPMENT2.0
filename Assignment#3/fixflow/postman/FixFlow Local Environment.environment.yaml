@@ -1,0 +1,10 @@
+name: FixFlow Local Environment
+values:
+  - key: baseUrl
+    value: 'http://localhost:3000/api'
+  - key: requesterToken
+    value: ''
+  - key: dispatcherToken
+    value: ''
+  - key: technicianToken
+    value: ''

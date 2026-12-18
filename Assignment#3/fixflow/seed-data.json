@@ -1,0 +1,160 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "fullName": "FixFlow Dispatcher",
+      "email": "dispatcher@fixflow.com",
+      "passwordHash": "$2b$10$gPYcbNpOb6FLXo9Jp9wYh.rys.gJ9/xkNCqrxg8iUceVYZQz/ugQS",
+      "role": "DISPATCHER",
+      "supportedCategoryIds": []
+    },
+    {
+      "id": 2,
+      "fullName": "FixFlow Technician",
+      "email": "technician@fixflow.com",
+      "passwordHash": "$2b$10$aNewJbQY4uycupQBnDyUQeDq3SZi/XozK2WV2Msu2BpW93L0/q5p6",
+      "role": "TECHNICIAN",
+      "supportedCategoryIds": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": 3,
+      "fullName": "Requester One",
+      "email": "requester1@fixflow.com",
+      "passwordHash": "$2b$10$FB/.DWWXXev9rRU5EXQ9fOoLmkKdBUVtaDk26Bg5dFX90vJ97lZ5C",
+      "role": "REQUESTER",
+      "supportedCategoryIds": []
+    },
+    {
+      "id": 4,
+      "fullName": "Requester Two",
+      "email": "requester2@fixflow.com",
+      "passwordHash": "$2b$10$GdC5P5FDGCVobPs03oQRjerFfBSOq79/VF3GoD894PY0vZTDnuni2",
+      "role": "REQUESTER",
+      "supportedCategoryIds": []
+    },
+    {
+      "id": 5,
+      "fullName": "Technician Two",
+      "email": "technician2@fixflow.com",
+      "passwordHash": "$2b$10$IAC.4vp4oyOuS5P3uUwyjuAl48SZHwj9.qOXJAFkiGth999oFvIF2",
+      "role": "TECHNICIAN",
+      "supportedCategoryIds": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": 6,
+      "fullName": "Technician Three",
+      "email": "technician3@fixflow.com",
+      "passwordHash": "$2b$10$YWXaTCq1yUBCZVm66LHCVegzoV3JWcGg9db7QEQ5vSVO5oqYFgpx2",
+      "role": "TECHNICIAN",
+      "supportedCategoryIds": [
+        3,
+        4
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "Electrical",
+      "description": "Electrical maintenance",
+      "active": true
+    },
+    {
+      "id": 2,
+      "name": "Plumbing",
+      "description": "Plumbing maintenance",
+      "active": true
+    },
+    {
+      "id": 3,
+      "name": "IT Support",
+      "description": "Computer and network support",
+      "active": true
+    },
+    {
+      "id": 4,
+      "name": "Furniture",
+      "description": "Furniture maintenance",
+      "active": true
+    }
+  ],
+  "requests": [
+    {
+      "id": 1,
+      "title": "Projector not working",
+      "description": "The projector is not displaying anything in the classroom.",
+      "categoryId": 3,
+      "building": "Block A",
+      "room": "101",
+      "priority": "HIGH",
+      "status": "OPEN",
+      "requesterId": 3,
+      "assignedTechnicianId": null,
+      "createdAt": "2026-11-22T12:53:57.533Z",
+      "updatedAt": "2026-11-22T12:53:57.533Z"
+    },
+    {
+      "id": 2,
+      "title": "Water leakage problem",
+      "description": "Water is leaking from the classroom ceiling.",
+      "categoryId": 2,
+      "building": "Block B",
+      "room": "202",
+      "priority": "MEDIUM",
+      "status": "OPEN",
+      "requesterId": 4,
+      "assignedTechnicianId": null,
+      "createdAt": "2026-11-22T12:53:57.533Z",
+      "updatedAt": "2026-11-22T12:53:57.533Z"
+    },
+    {
+      "id": 3,
+      "title": "Electrical fault",
+      "description": "The classroom lights are not working properly.",
+      "categoryId": 1,
+      "building": "Block C",
+      "room": "303",
+      "priority": "LOW",
+      "status": "OPEN",
+      "requesterId": 3,
+      "assignedTechnicianId": null,
+      "createdAt": "2026-11-22T12:53:57.533Z",
+      "updatedAt": "2026-11-22T12:53:57.533Z"
+    }
+  ],
+  "history": [
+    {
+      "id": 1,
+      "requestId": 1,
+      "oldStatus": null,
+      "newStatus": "OPEN",
+      "actorId": 3,
+      "timestamp": "2026-11-22T12:53:57.533Z"
+    },
+    {
+      "id": 2,
+      "requestId": 2,
+      "oldStatus": null,
+      "newStatus": "OPEN",
+      "actorId": 4,
+      "timestamp": "2026-11-22T12:53:57.533Z"
+    },
+    {
+      "id": 3,
+      "requestId": 3,
+      "oldStatus": null,
+      "newStatus": "OPEN",
+      "actorId": 3,
+      "timestamp": "2026-11-22T12:53:57.533Z"
+    }
+  ],
+  "feedback": []
+}

@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/requests/my"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{requesterToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Expected status 200", function () { pm.response.to.have.status(200); });
+      pm.test("Own requests returned", function () { pm.expect(pm.response.json().success).to.eql(true); });
+    language: text/javascript
+order: 6000

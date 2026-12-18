@@ -1,6 +1,6 @@
-import { Test, TestingModule } from '@nestjs/testing';
+﻿import { Test, TestingModule } from '@nestjs/testing';
 import { ReportsService } from './reports.service.js';
-import { FIXFLOW_STORE } from '../storage/storage.constants.js';
+import { DATABASE_POOL } from '../database/database.provider.js';
 
 describe('ReportsService', () => {
   let service: ReportsService;
@@ -10,8 +10,8 @@ describe('ReportsService', () => {
       providers: [
         ReportsService,
         {
-          provide: FIXFLOW_STORE,
-          useValue: { requests: [], users: [], feedback: [] },
+          provide: DATABASE_POOL,
+          useValue: { query: async () => ({ rows: [] }) },
         },
       ],
     }).compile();

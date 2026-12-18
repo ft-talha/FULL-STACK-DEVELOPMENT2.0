@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/requests"
+method: POST
+headers:
+  Authorization: Bearer {{requesterToken}}
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"title":"Computer not working","description":"Computer in lab is not starting properly.","categoryId":3,"building":"Block A","room":"Lab 2","priority":"HIGH"}'
+order: 1000

@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "technician@fixflow.com",
+      "password": "Tech123456"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Expected status 200", function () { pm.response.to.have.status(200); });
+      const body = pm.response.json();
+      const data = body.data || body;
+      pm.collectionVariables.set("technicianToken", data.accessToken);
+      pm.test("Technician token received", function () { pm.expect(data.accessToken).to.be.a("string"); });
+    language: text/javascript
+order: 4000

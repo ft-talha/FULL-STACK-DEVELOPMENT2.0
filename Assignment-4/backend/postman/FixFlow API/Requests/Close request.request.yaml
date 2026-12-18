@@ -1,0 +1,7 @@
+﻿$kind: http-request
+url: "{{baseUrl}}/requests/1/close"
+method: POST
+headers:
+  Authorization: Bearer {{requesterToken}}
+order: 5000
+

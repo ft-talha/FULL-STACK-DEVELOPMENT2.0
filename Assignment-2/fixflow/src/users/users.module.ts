@@ -1,9 +1,9 @@
 import { Module } from '@nestjs/common';
 import { UsersService } from './users.service.js';
-import { StorageModule } from '../storage/storage.module.js';
+import { DatabaseModule } from '../database/database.module.js';
 
 @Module({
-  imports: [StorageModule],
+  imports: [DatabaseModule],
   providers: [UsersService],
   exports: [UsersService],
 })

@@ -1,0 +1,30 @@
+$kind: http-request
+url: "{{baseUrl}}/requests"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Postman classroom computer issue",
+      "description": "The classroom computer is not starting and needs technical support.",
+      "categoryId": 3,
+      "building": "Block A",
+      "room": "101",
+      "priority": "HIGH"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{requesterToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Expected status 201", function () { pm.response.to.have.status(201); });
+      const body = pm.response.json();
+      const data = body.data || body;
+      pm.collectionVariables.set("requestId", data.id);
+      pm.test("Request ID received", function () { pm.expect(data.id).to.exist; });
+    language: text/javascript
+order: 5000

@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{baseUrl}}/requests?page=1&limit=5&status=OPEN"
+method: GET
+queryParams:
+  page: "1"
+  limit: "5"
+  status: OPEN
+auth:
+  type: bearer
+  credentials:
+    token: "{{dispatcherToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Expected status 200", function () { pm.response.to.have.status(200); });
+      const body = pm.response.json();
+      const data = body.data || body;
+      pm.test("Pagination fields exist", function () {
+        pm.expect(data).to.have.property("items");
+        pm.expect(data).to.have.property("total");
+        pm.expect(data).to.have.property("page");
+      });
+    language: text/javascript
+order: 7000

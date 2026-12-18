@@ -1,0 +1,11 @@
+﻿$kind: http-request
+url: "{{baseUrl}}/requests/1/resolve"
+method: POST
+headers:
+  Authorization: Bearer {{technicianToken}}
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"resolutionNote":"The computer power connection was checked and the faulty cable was replaced successfully."}'
+order: 4000
+

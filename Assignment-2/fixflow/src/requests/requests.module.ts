@@ -1,13 +1,13 @@
-import { Module } from '@nestjs/common';
+﻿import { Module } from '@nestjs/common';
 import { RequestsController } from './requests.controller.js';
 import { RequestsService } from './requests.service.js';
 import { FeedbackController } from './feedback.controller.js';
 import { FeedbackService } from './feedback.service.js';
-import { StorageModule } from '../storage/storage.module.js';
+import { DatabaseModule } from '../database/database.module.js';
 import { AuthModule } from '../auth/auth.module.js';
 
 @Module({
-  imports: [StorageModule, AuthModule],
+  imports: [DatabaseModule, AuthModule],
   controllers: [RequestsController, FeedbackController],
   providers: [RequestsService, FeedbackService],
 })

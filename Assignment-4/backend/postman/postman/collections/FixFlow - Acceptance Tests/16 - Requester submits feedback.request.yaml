@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/requests/{{requestId}}/feedback"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "rating": 5,
+      "comment": "The issue was resolved successfully."
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{requesterToken}}"
+scripts:
+  - type: afterResponse
+    code: pm.test("Expected status 201", function () { pm.response.to.have.status(201); });
+    language: text/javascript
+order: 16000

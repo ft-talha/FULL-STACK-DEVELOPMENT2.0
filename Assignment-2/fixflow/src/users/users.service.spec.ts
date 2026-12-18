@@ -1,6 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { UsersService } from './users.service.js';
-import { FIXFLOW_STORE } from '../storage/storage.constants.js';
+import { DATABASE_POOL } from '../database/database.provider.js';
 
 describe('UsersService', () => {
   let service: UsersService;
@@ -10,8 +10,10 @@ describe('UsersService', () => {
       providers: [
         UsersService,
         {
-          provide: FIXFLOW_STORE,
-          useValue: { users: [], nextUserId: 1 },
+          provide: DATABASE_POOL,
+          useValue: {
+            query: vi.fn(),
+          },
         },
       ],
     }).compile();
