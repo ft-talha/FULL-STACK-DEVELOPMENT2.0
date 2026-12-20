@@ -76,3 +76,6 @@ jobs:
           tags: ${{ secrets.DOCKERHUB_USERNAME }}/verdant-frontend:latest
           build-args: |
             VITE_API_URL=http://localhost:3000
+
+
+
