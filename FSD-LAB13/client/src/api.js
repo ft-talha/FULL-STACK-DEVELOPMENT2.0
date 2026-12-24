@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-    baseURL: import.meta.env.VITE_API_URL || 'http://localhost:3000',
+    baseURL: import.meta.env.VITE_API_URL || 'https://verdant-backend-fd2a9.containers.snapdeploy.app',
     headers: {
         'Content-Type': 'application/json'
     }
