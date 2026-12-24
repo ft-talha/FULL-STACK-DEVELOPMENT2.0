@@ -1,7 +1,8 @@
-﻿import { useState } from 'react';
+```jsx
+import { useState } from 'react';
 
 export default function AuthScreen({ onLoginSuccess }) {
-  const [mode, setMode] = useState('login'); // 'login' | 'register'
+  const [mode, setMode] = useState('login');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('admin@verdant.co');
   const [password, setPassword] = useState('admin123');
@@ -12,22 +13,33 @@ export default function AuthScreen({ onLoginSuccess }) {
   const authenticateWithBackend = async (endpoint, body) => {
     setError('');
     setLoading(true);
+
     try {
-      const res = await fetch(`http://localhost:3000/auth/${endpoint}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
-      });
+      const res = await fetch(
+        `${import.meta.env.VITE_API_URL || 'https://verdant-backend-fd2a9.containers.snapdeploy.app'}/auth/${endpoint}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        }
+      );
+
       const payload = await res.json();
 
       if (!res.ok) {
-        setError(Array.isArray(payload.message) ? payload.message.join(', ') : payload.message || 'Authentication failed');
+        setError(
+          Array.isArray(payload.message)
+            ? payload.message.join(', ')
+            : payload.message || 'Authentication failed'
+        );
         setLoading(false);
         return;
       }
 
       const authData = payload.data || payload;
+
       setLoading(false);
+
       onLoginSuccess({
         ...authData.user,
         token: authData.accessToken,
@@ -40,6 +52,7 @@ export default function AuthScreen({ onLoginSuccess }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
     if (mode === 'login') {
       authenticateWithBackend('login', { email, password });
     } else {
@@ -51,7 +64,11 @@ export default function AuthScreen({ onLoginSuccess }) {
     setMode('login');
     setEmail(demoEmail);
     setPassword(demoPassword);
-    authenticateWithBackend('login', { email: demoEmail, password: demoPassword });
+
+    authenticateWithBackend('login', {
+      email: demoEmail,
+      password: demoPassword,
+    });
   };
 
   return (
@@ -61,19 +78,21 @@ export default function AuthScreen({ onLoginSuccess }) {
           <span className="badge badge-gold px-3 py-2 rounded-pill mb-2">
             <i className="fa-solid fa-shield-halved me-1"></i> REAL NESTJS AUTH
           </span>
+
           <h2 className="fw-bold" style={{ color: 'var(--emerald-dark)' }}>
             {mode === 'login' ? 'Sign In to Storefront' : 'Create Verdant Account'}
           </h2>
+
           <p className="text-muted small">
             Authenticates against <code>POST /auth/{mode}</code> and issues a signed token.
           </p>
         </div>
 
-        {/* One-Click Demo Accounts */}
         <div className="p-3 mb-4 rounded-3 border" style={{ backgroundColor: 'var(--bg-warm)' }}>
           <div className="small fw-bold text-uppercase text-muted mb-2 text-center">
             <i className="fa-solid fa-bolt text-warning me-1"></i> One-Click Demo Accounts (Backend Verified)
           </div>
+
           <div className="d-grid gap-2 d-sm-flex">
             <button
               type="button"
@@ -83,6 +102,7 @@ export default function AuthScreen({ onLoginSuccess }) {
             >
               <i className="fa-solid fa-user-shield me-2"></i> Demo Admin
             </button>
+
             <button
               type="button"
               disabled={loading}
@@ -104,14 +124,21 @@ export default function AuthScreen({ onLoginSuccess }) {
           <button
             type="button"
             className={`btn ${mode === 'login' ? 'btn-dark' : 'btn-outline-secondary'}`}
-            onClick={() => { setMode('login'); setError(''); }}
+            onClick={() => {
+              setMode('login');
+              setError('');
+            }}
           >
             Login
           </button>
+
           <button
             type="button"
             className={`btn ${mode === 'register' ? 'btn-dark' : 'btn-outline-secondary'}`}
-            onClick={() => { setMode('register'); setError(''); }}
+            onClick={() => {
+              setMode('register');
+              setError('');
+            }}
           >
             Register
           </button>
@@ -169,11 +196,20 @@ export default function AuthScreen({ onLoginSuccess }) {
             </div>
           )}
 
-          <button type="submit" disabled={loading} className="btn-outline-sage w-100 py-2">
-            {loading ? 'Verifying with Server...' : mode === 'login' ? 'Sign In' : 'Register & Sign In'}
+          <button
+            type="submit"
+            disabled={loading}
+            className="btn-outline-sage w-100 py-2"
+          >
+            {loading
+              ? 'Verifying with Server...'
+              : mode === 'login'
+                ? 'Sign In'
+                : 'Register & Sign In'}
           </button>
         </form>
       </div>
     </div>
   );
 }
+```
