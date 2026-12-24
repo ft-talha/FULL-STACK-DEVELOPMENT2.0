@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import api from '../api';
 
 export default function AuthScreen({ onLoginSuccess }) {
   const [mode, setMode] = useState('login');
@@ -14,30 +15,8 @@ export default function AuthScreen({ onLoginSuccess }) {
     setLoading(true);
 
     try {
-      const backendUrl =
-        import.meta.env.VITE_API_URL ||
-        'https://verdant-backend-fd2a9.containers.snapdeploy.app';
-
-      const res = await fetch(backendUrl + '/auth/' + endpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(body),
-      });
-
-      const payload = await res.json();
-
-      if (!res.ok) {
-        setError(
-          Array.isArray(payload.message)
-            ? payload.message.join(', ')
-            : payload.message || 'Authentication failed'
-        );
-        setLoading(false);
-        return;
-      }
-
+      const res = await api.post(`/auth/${endpoint}`, body);
+      const payload = res.data;
       const authData = payload.data || payload;
 
       setLoading(false);
@@ -47,7 +26,16 @@ export default function AuthScreen({ onLoginSuccess }) {
         token: authData.accessToken,
       });
     } catch (err) {
-      setError('Cannot connect to NestJS /auth server.');
+      const payload = err.response?.data;
+      if (payload?.message) {
+        setError(
+          Array.isArray(payload.message)
+            ? payload.message.join(', ')
+            : payload.message
+        );
+      } else {
+        setError('Cannot connect to NestJS /auth server.');
+      }
       setLoading(false);
     }
   };
