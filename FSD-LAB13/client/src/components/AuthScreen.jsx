@@ -1,4 +1,3 @@
-```jsx
 import { useState } from 'react';
 
 export default function AuthScreen({ onLoginSuccess }) {
@@ -15,14 +14,17 @@ export default function AuthScreen({ onLoginSuccess }) {
     setLoading(true);
 
     try {
-      const res = await fetch(
-        `${import.meta.env.VITE_API_URL || 'https://verdant-backend-fd2a9.containers.snapdeploy.app'}/auth/${endpoint}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(body),
-        }
-      );
+      const backendUrl =
+        import.meta.env.VITE_API_URL ||
+        'https://verdant-backend-fd2a9.containers.snapdeploy.app';
+
+      const res = await fetch(backendUrl + '/auth/' + endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(body),
+      });
 
       const payload = await res.json();
 
@@ -44,7 +46,7 @@ export default function AuthScreen({ onLoginSuccess }) {
         ...authData.user,
         token: authData.accessToken,
       });
-    } catch {
+    } catch (err) {
       setError('Cannot connect to NestJS /auth server.');
       setLoading(false);
     }
@@ -54,9 +56,17 @@ export default function AuthScreen({ onLoginSuccess }) {
     e.preventDefault();
 
     if (mode === 'login') {
-      authenticateWithBackend('login', { email, password });
+      authenticateWithBackend('login', {
+        email,
+        password,
+      });
     } else {
-      authenticateWithBackend('register', { name, email, password, role });
+      authenticateWithBackend('register', {
+        name,
+        email,
+        password,
+        role,
+      });
     }
   };
 
@@ -80,7 +90,9 @@ export default function AuthScreen({ onLoginSuccess }) {
           </span>
 
           <h2 className="fw-bold" style={{ color: 'var(--emerald-dark)' }}>
-            {mode === 'login' ? 'Sign In to Storefront' : 'Create Verdant Account'}
+            {mode === 'login'
+              ? 'Sign In to Storefront'
+              : 'Create Verdant Account'}
           </h2>
 
           <p className="text-muted small">
@@ -88,42 +100,55 @@ export default function AuthScreen({ onLoginSuccess }) {
           </p>
         </div>
 
-        <div className="p-3 mb-4 rounded-3 border" style={{ backgroundColor: 'var(--bg-warm)' }}>
+        <div
+          className="p-3 mb-4 rounded-3 border"
+          style={{ backgroundColor: 'var(--bg-warm)' }}
+        >
           <div className="small fw-bold text-uppercase text-muted mb-2 text-center">
-            <i className="fa-solid fa-bolt text-warning me-1"></i> One-Click Demo Accounts (Backend Verified)
+            <i className="fa-solid fa-bolt text-warning me-1"></i>
+            One-Click Demo Accounts (Backend Verified)
           </div>
 
           <div className="d-grid gap-2 d-sm-flex">
             <button
               type="button"
               disabled={loading}
-              onClick={() => handleDemoAccount('admin@verdant.co', 'admin123')}
+              onClick={() =>
+                handleDemoAccount('admin@verdant.co', 'admin123')
+              }
               className="btn-gold flex-fill py-2"
             >
-              <i className="fa-solid fa-user-shield me-2"></i> Demo Admin
+              <i className="fa-solid fa-user-shield me-2"></i>
+              Demo Admin
             </button>
 
             <button
               type="button"
               disabled={loading}
-              onClick={() => handleDemoAccount('customer@verdant.co', 'customer123')}
+              onClick={() =>
+                handleDemoAccount('customer@verdant.co', 'customer123')
+              }
               className="btn-sage flex-fill py-2"
             >
-              <i className="fa-solid fa-user me-2"></i> Demo Customer
+              <i className="fa-solid fa-user me-2"></i>
+              Demo Customer
             </button>
           </div>
         </div>
 
         {error && (
           <div className="alert alert-danger py-2 small" role="alert">
-            <i className="fa-solid fa-circle-exclamation me-1"></i> {error}
+            <i className="fa-solid fa-circle-exclamation me-1"></i>
+            {error}
           </div>
         )}
 
         <div className="btn-group w-100 mb-3">
           <button
             type="button"
-            className={`btn ${mode === 'login' ? 'btn-dark' : 'btn-outline-secondary'}`}
+            className={`btn ${
+              mode === 'login' ? 'btn-dark' : 'btn-outline-secondary'
+            }`}
             onClick={() => {
               setMode('login');
               setError('');
@@ -134,7 +159,9 @@ export default function AuthScreen({ onLoginSuccess }) {
 
           <button
             type="button"
-            className={`btn ${mode === 'register' ? 'btn-dark' : 'btn-outline-secondary'}`}
+            className={`btn ${
+              mode === 'register' ? 'btn-dark' : 'btn-outline-secondary'
+            }`}
             onClick={() => {
               setMode('register');
               setError('');
@@ -147,7 +174,10 @@ export default function AuthScreen({ onLoginSuccess }) {
         <form onSubmit={handleSubmit}>
           {mode === 'register' && (
             <div className="mb-3">
-              <label className="form-label fw-semibold small">Full Name *</label>
+              <label className="form-label fw-semibold small">
+                Full Name *
+              </label>
+
               <input
                 type="text"
                 className="form-control"
@@ -160,7 +190,10 @@ export default function AuthScreen({ onLoginSuccess }) {
           )}
 
           <div className="mb-3">
-            <label className="form-label fw-semibold small">Email Address *</label>
+            <label className="form-label fw-semibold small">
+              Email Address *
+            </label>
+
             <input
               type="email"
               className="form-control"
@@ -171,7 +204,10 @@ export default function AuthScreen({ onLoginSuccess }) {
           </div>
 
           <div className="mb-3">
-            <label className="form-label fw-semibold small">Password *</label>
+            <label className="form-label fw-semibold small">
+              Password *
+            </label>
+
             <input
               type="password"
               className="form-control"
@@ -184,14 +220,21 @@ export default function AuthScreen({ onLoginSuccess }) {
 
           {mode === 'register' && (
             <div className="mb-4">
-              <label className="form-label fw-semibold small">Account Role</label>
+              <label className="form-label fw-semibold small">
+                Account Role
+              </label>
+
               <select
                 className="form-select"
                 value={role}
                 onChange={(e) => setRole(e.target.value)}
               >
-                <option value="customer">Customer (Browse &amp; Order)</option>
-                <option value="admin">Admin (Full Store + Inventory Control)</option>
+                <option value="customer">
+                  Customer (Browse &amp; Order)
+                </option>
+                <option value="admin">
+                  Admin (Full Store + Inventory Control)
+                </option>
               </select>
             </div>
           )}
@@ -212,4 +255,3 @@ export default function AuthScreen({ onLoginSuccess }) {
     </div>
   );
 }
-```
