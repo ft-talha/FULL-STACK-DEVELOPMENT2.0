@@ -75,7 +75,7 @@ jobs:
           push: true
           tags: ${{ secrets.DOCKERHUB_USERNAME }}/verdant-frontend:latest
           build-args: |
-            VITE_API_URL=http://localhost:3000
+            VITE_API_URL=https://verdant-backend-fd2a9.containers.snapdeploy.app
 
 
 
